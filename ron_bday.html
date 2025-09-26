@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Ron!</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      padding: 50px;
+      overflow-x: hidden;
+      background: linear-gradient(270deg, #ffdee9, #b5fffc, #ffe6f7, #e6faff);
+      background-size: 800% 800%;
+      animation: gradientBG 15s ease infinite;
+    }
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    h1 {
+      font-size: 3em;
+      color: #2c3e50;
+      margin-bottom: 20px;
+      text-shadow: 3px 3px #ffffff;
+    }
+    #message {
+      display: none;
+      margin-top: 30px;
+      font-size: 1.2em;
+      line-height: 1.8em;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: fadeIn 2s ease-in-out;
+      background: rgba(255,255,255,0.9);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+    button {
+      background: #ff69b4;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.3em;
+      border-radius: 20px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    button:hover {
+      background: #ff1493;
+      transform: scale(1.1);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .balloons {
+      font-size: 2em;
+      margin: 20px 0;
+      animation: float 3s infinite alternate;
+    }
+    @keyframes float {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-20px); }
+    }
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 999;
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 20px;
+      background: red;
+      opacity: 0.8;
+      animation: fall 5s linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-100px) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(720deg); }
+    }
+    /* Sparkles */
+    .sparkle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: yellow;
+      border-radius: 50%;
+      box-shadow: 0 0 10px yellow;
+      animation: twinkle 2s infinite alternate;
+      pointer-events: none;
+      z-index: 998;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.2; transform: scale(0.5); }
+      to { opacity: 1; transform: scale(1.5); }
+    }
+    /* Floating emojis */
+    .float-emoji {
+      position: fixed;
+      font-size: 2rem;
+      animation: rise 10s linear infinite;
+      opacity: 0.8;
+      pointer-events: none;
+      z-index: 997;
+    }
+    @keyframes rise {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-120px); }
+    }
+    /* Glitter rain */
+    .glitter {
+      position: fixed;
+      width: 3px;
+      height: 15px;
+      background: white;
+      opacity: 0.7;
+      animation: glitterFall 4s linear infinite;
+      pointer-events: none;
+      z-index: 996;
+    }
+    @keyframes glitterFall {
+      0% { transform: translateY(-100px) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+    /* Banner */
+    .marquee {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #ff69b4;
+      color: white;
+      font-size: 1.5em;
+      font-weight: bold;
+      padding: 10px;
+      overflow: hidden;
+      white-space: nowrap;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+    .marquee span {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scroll 15s linear infinite;
+    }
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-100%); }
+    }
+  </style>
+</head>
+<body>
+  <div class="marquee"><span>🎉🎂 Happy Birthday Ron Albert Torres! 🎂🎉</span></div>
+
+  <h1>🎉 Happy 23rd Birthday, Ron Albert Torres! 🎉</h1>
+  <button onclick="revealMessage()">🎁 Click to Reveal Message 🎁</button>
+
+  <div id="message">
+    <div class="balloons">🎈🎂🎁🍰🥳</div>
+    <p>
+      Ron, ngayong ika-23 taon ng iyong buhay, kami ay taos-pusong nagpapasalamat 
+      na nakilala at nakasama ka. Hindi lang ikaw basta kaibigan, kundi isa kang 
+      alaala ng tawa, saya, at kwentuhan na hindi nauubos kahit saan tayo mapunta.
+    </p>
+    <p>
+      Sa bawat simpleng araw, dala mo ang kasiyahan na parang pista — 
+      yung tipong kahit walang handa, sapat na ang presensya mo para masabi naming “ayos na ‘to.”  
+      Isa kang biyaya na parang lechon sa fiesta: laging hinahanap, laging bida, at laging dahilan ng kagalakan.
+    </p>
+    <p>
+      Sa iyong ika-23 kaarawan, dalangin namin ang masaganang taon na puno ng 
+      mga bagong pagkakataon, matitinding tagumpay, at syempre, walang katapusang tawa.  
+      Nawa’y manatili kang inspirasyon sa lahat — hindi lang sa galing mo, kundi sa 
+      simpleng paraan kung paano mo pinaparamdam sa amin na may kasama kami palagi.
+    </p>
+    <p>
+      Ron, maging sa maliliit na bagay, ramdam namin ang kabutihan ng puso mo. 
+      At ngayong araw na ito, kami naman ang bumabati at nagsusumigaw: 
+      <strong>Maligayang kaarawan! Mabuhay ka nang higit pa sa 100 years, at sana’y 
+      kasama ka pa rin naming tatawa hanggang puti na buhok natin.</strong> 🎂🥂
+    </p>
+    <p style="font-weight: bold; color: #2c3e50;">
+      Cheers sa’yo, tropa! Hindi ka lang basta 23 — ikaw ang 23 na may dalang 
+      walang hanggang good vibes. Happy Birthday, Ron! 🎊💖
+    </p>
+    <div class="balloons">🎉🎊🍕🍗🍻😂</div>
+  </div>
+
+  <audio id="song" loop>
+    <source src="Happy Birthday To You! (Traditional) First Time on YouTube.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    function revealMessage() {
+      document.getElementById('message').style.display = 'block';
+      document.getElementById('song').play();
+      launchConfetti();
+      launchSparkles();
+      launchFloatingEmojis();
+      launchGlitter();
+    }
+
+    function launchConfetti() {
+      const confettiContainer = document.getElementById("confetti");
+      for (let i = 0; i < 150; i++) {
+        const piece = document.createElement("div");
+        piece.classList.add("confetti-piece");
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.backgroundColor = randomColor();
+        piece.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        confettiContainer.appendChild(piece);
+        setTimeout(() => { piece.remove(); }, 6000);
+      }
+    }
+
+    function launchSparkles() {
+      for (let i = 0; i < 40; i++) {
+        const sparkle = document.createElement("div");
+        sparkle.classList.add("sparkle");
+        sparkle.style.left = Math.random() * 100 + "vw";
+        sparkle.style.top = Math.random() * 100 + "vh";
+        document.body.appendChild(sparkle);
+        setTimeout(() => { sparkle.remove(); }, 4000);
+      }
+    }
+
+    function launchFloatingEmojis() {
+      const emojis = ["🎂","🎉","🎈","🍕","🍗","🍻","✨"];
+      for (let i = 0; i < 20; i++) {
+        const emoji = document.createElement("div");
+        emoji.classList.add("float-emoji");
+        emoji.style.left = Math.random() * 100 + "vw";
+        emoji.style.animationDuration = (Math.random() * 5 + 6) + "s";
+        emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        document.body.appendChild(emoji);
+        setTimeout(() => { emoji.remove(); }, 10000);
+      }
+    }
+
+    function launchGlitter() {
+      for (let i = 0; i < 80; i++) {
+        const glitter = document.createElement("div");
+        glitter.classList.add("glitter");
+        glitter.style.left = Math.random() * 100 + "vw";
+        glitter.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(glitter);
+        setTimeout(() => { glitter.remove(); }, 5000);
+      }
+    }
+
+    function randomColor() {
+      const colors = ["#ff4757", "#ffa502", "#2ed573", "#1e90ff", "#ff6b81", "#70a1ff", "#7bed9f", "#eccc68"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+  </script>
+</body>
+</html>
